@@ -7,7 +7,8 @@
 <meta name="description" content="The instructions, plugins and skills I use with Claude.">
 <link rel="icon" href="data:,">
 <style>
-:root{--bg:#fff;--fg:#0c0c0e;--mute:#5f6067;--soft:#f5f5f3;--line:#e7e7e4;--btn:#0c0c0e;--btnfg:#fff;
+:root{--bg:#fdfdfc;--fg:#0c0c0e;--mute:#5f6067;--soft:#f5f5f3;--line:#e7e7e4;--btn:#0c0c0e;--btnfg:#fdfdfc;
+--fade:#000;--shadow:#0006;--endbg:#0c0c0e;--endfg:#fdfdfc;--endline:#27272c;--endmute:#b9bac1;
 --c0:#c2410c;--c1:#be185d;--c2:#6d28d9;--c3:#1d4ed8;--c4:#0f766e;
 --sans:"Instrument Sans","Inter Tight",Inter,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
 --mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
@@ -15,48 +16,50 @@
 --c0:#fb923c;--c1:#f472b6;--c2:#a78bfa;--c3:#60a5fa;--c4:#2dd4bf}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;}
+html,body{overflow-x:clip}
 a{color:inherit}
 ul{list-style:none;margin:0;padding:0}
 h1,h2,h3,h4,p{margin:0}
+h1,h2{text-wrap:balance}
 :focus-visible{outline:2px solid var(--c3);outline-offset:3px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--btn);color:var(--btnfg);padding:8px 14px;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--btn);color:var(--btnfg);padding:8px 16px;border-radius:8px}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
-.brand{font-weight:650;font-size:19px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.brand b{display:grid;grid-template-columns:5px 5px;gap:2px}.brand b i{width:5px;height:5px;background:var(--fg);border-radius:1px}.brand b i:nth-child(2){border-radius:50%;background:var(--c0)}
+.brand{font-weight:650;font-size:19px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand b{display:grid;grid-template-columns:5px 5px;gap:4px}.brand b i{width:5px;height:5px;background:var(--fg);border-radius:1px}.brand b i:nth-child(2){border-radius:50%;background:var(--c0)}
 nav ul{display:flex;gap:28px}
 nav a{text-decoration:none;font-size:15px;font-weight:500}
 nav a:hover{color:var(--mute)}
 .acts{display:flex;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:default}
 .btn.dark{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
 .icon{width:44px;padding:0;justify-content:center}
 #menu{display:none}
 
 .hero{text-align:center;padding-top:72px}
-.status{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
-.status i{width:8px;height:8px;border-radius:50%;background:#22a45d;box-shadow:0 0 0 4px #22a45d22}
-h1{font-size:clamp(46px,9.4vw,112px);line-height:1;letter-spacing:-.055em;font-weight:550;margin:22px 0 24px}
+h1{font-size:clamp(46px,9.4vw,112px);line-height:1;letter-spacing:-.055em;font-weight:550;margin:24px 0 24px}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:34ch;margin:0 auto 32px}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 
 .chart{margin-top:64px}
 .plot{display:flex;align-items:flex-end;justify-content:space-between;height:190px;border-bottom:1px solid var(--line)}
 .plot a{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
-.plot a::before{content:"";width:min(3px,60%);height:var(--h);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 15%,transparent));border-radius:3px 3px 0 0;transform-origin:bottom;transition:width .15s}
-.plot a:hover::before,.plot a:focus-visible::before{width:80%}
+.plot a::before{content:"";width:min(3px,60%);height:var(--h);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 15%,transparent));border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .15s}
+.plot a:hover::before,.plot a:focus-visible::before{transform:scaleX(2)}
 .js .plot a::before{animation:grow .8s cubic-bezier(.2,.7,.2,1) calc(var(--i)*22ms) both}
 @keyframes grow{from{transform:scaleY(0)}}
-.read{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:14px;font-size:14px;color:var(--mute);text-align:left;flex-wrap:wrap}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px}
-.legend li{display:flex;align-items:center;gap:7px}.legend li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.read{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:16px;font-size:14px;color:var(--mute);text-align:left;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px}
+.legend li{display:flex;align-items:center;gap:8px}.legend li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
 .legend a{text-decoration:none}.legend a:hover{text-decoration:underline}
 #readout{color:var(--fg);font-weight:600}
 
-.ticker{margin-top:56px;overflow:hidden;border-block:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker{margin-top:56px;overflow:hidden;border-block:1px solid var(--line);padding:20px 0;mask-image:linear-gradient(90deg,transparent,var(--fade) 12%,var(--fade) 88%,transparent)}
 .track{display:flex;width:max-content;animation:slide 90s linear infinite}
 .ticker:hover .track{animation-play-state:paused}
 .track span{padding:0 28px;font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--mute);white-space:nowrap}
@@ -68,31 +71,31 @@ section{padding-top:128px}
 .js .statement span{color:color-mix(in srgb,var(--fg) 22%,var(--bg))}
 .js .statement span.on{color:var(--fg)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
-.stats div{border-top:1px solid var(--line);padding-top:22px}
-.stats b{display:block;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.055em;font-weight:550}
+.stats div{border-top:1px solid var(--line);padding-top:24px}
+.stats b{font-variant-numeric:tabular-nums;display:block;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.055em;font-weight:550}
 .stats span{color:var(--mute);font-size:15px}
 
 h2{font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:550}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
-.head p{color:var(--mute);margin-top:14px;font-size:18px;max-width:52ch}
+.head p{color:var(--mute);margin-top:16px;font-size:18px;max-width:52ch}
 
 .rows{border-top:1px solid var(--line)}
 .rows li{border-bottom:1px solid var(--line)}
-.rows a{display:grid;grid-template-columns:1fr 1fr 44px;gap:16px;align-items:center;padding:30px 0;text-decoration:none;transition:padding .25s,background .25s}
-.rows a:hover{background:var(--soft);padding-inline:18px}
+.rows a{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;padding:32px 0;text-decoration:none;transition:background .25s}
+.rows a:hover{background:var(--soft)}
 .rows strong{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.04em;font-weight:550;line-height:1.15;overflow-wrap:anywhere}
 .need{color:var(--mute);font-size:17px}
 .go{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;text-decoration:none;background:var(--bg)}
 
 .group{margin-top:64px}
 .group:first-of-type{margin-top:0}
-.ghead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
 .ghead h3{font-size:24px;letter-spacing:-.025em;font-weight:600;display:flex;align-items:center;gap:12px}
-.ghead i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ghead h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
 .ghead span{color:var(--mute)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0;transition:border-color .2s,box-shadow .2s,opacity .6s,transform .6s}
-.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 14px 32px -22px #0006}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;transition:border-color .2s,box-shadow .2s,opacity .6s,transform .6s}
+.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 14px 32px -22px var(--shadow)}
 .card:target{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:40px;margin-bottom:12px}
 h4{font-size:21px;letter-spacing:-.025em;font-weight:600;min-width:0;overflow-wrap:anywhere}
@@ -100,14 +103,14 @@ h4 a{text-decoration:none}h4 a:hover{text-decoration:underline}
 .card p{color:var(--mute);font-size:15px}
 .card:hover .go{background:var(--btn);color:var(--btnfg)}
 
-.panel{background:var(--soft);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 12px 22px;border-bottom:1px solid var(--line);font:500 14px var(--mono)}
-pre{margin:0;padding:24px 22px;font:13px/1.75 var(--mono);overflow-x:auto}
+.panel{color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 12px 24px;border-bottom:1px solid var(--line);font:500 14px var(--mono)}
+pre{margin:0;padding:24px 24px;font:13px/1.75 var(--mono);overflow-x:auto}
 pre.wrapped{white-space:pre-wrap;overflow-wrap:anywhere}
 
-.end{margin-top:128px;background:#0c0c0e;color:#fff;border-radius:28px;text-align:center;padding:88px 24px;border:1px solid #27272c}
-.end p{color:#b9bac1;margin:18px auto 30px;max-width:48ch}
-.end .btn{background:#fff;color:#0c0c0e;border-color:#fff}
+.end{margin-top:128px;background:var(--endbg);color:var(--endfg);border-radius:28px;text-align:center;padding:88px 24px;border:1px solid var(--endline)}
+.end p{color:var(--endmute);margin:20px auto 32px;max-width:48ch}
+.end .btn{background:var(--endfg);color:var(--endbg);border-color:var(--endfg)}
 footer{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 100px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 footer p{max-width:56ch}
 
@@ -115,6 +118,14 @@ footer p{max-width:56ch}
 .js .rv{transition:opacity .6s,transform .6s,border-color .2s,box-shadow .2s}
 .js .rv.in{opacity:1;transform:none}
 
+#reviews p{max-width:64ch;margin-top:16px}
+.th{font-size:24px;font-weight:600;margin:48px 0 16px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);font-weight:600}
+tbody th{font-weight:500}
+tbody tr:last-child>*{border-bottom:0}
 @media (max-width:860px){
  #menu{display:inline-flex}
  nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}
@@ -128,10 +139,9 @@ footer p{max-width:56ch}
 @media (max-width:600px){
  .hero{padding-top:44px}
  .plot{height:130px}
- .rows a{grid-template-columns:1fr 40px;gap:4px 12px;padding:22px 0}
- .rows .need{grid-column:1}.rows strong{grid-column:1}.rows .go{grid-column:2;grid-row:1/3}
- .stats{grid-template-columns:1fr;gap:18px;margin-top:40px}
- pre{padding:18px 16px;font-size:12px}
+ .rows a{grid-template-columns:1fr;gap:4px 12px;padding:24px 0}
+  .stats{grid-template-columns:1fr;gap:20px;margin-top:40px}
+ pre{padding:20px 16px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -166,13 +176,12 @@ d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'l
 </header>
 <main id="main">
 <div class="wrap hero">
-<p class="status"><i aria-hidden="true"></i>33 plugins and skills listed</p>
 <h1>My Claude setup</h1>
 <p class="lead">The instructions, plugins and skills I use with Claude.</p>
-<div class="cta"><a class="btn dark" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#plugins">See the list</a></div>
+<div class="cta"><a class="btn dark" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub</a><a class="btn" href="#plugins">See the list</a></div>
 <div class="chart">
 <div class="plot" role="group" aria-label="One bar for each plugin or skill"><a href="#p-ponytail" style="--h:18%;--c:var(--c0);--i:0" data-name="ponytail" aria-label="ponytail, Code"></a><a href="#p-superpowers" style="--h:18%;--c:var(--c0);--i:1" data-name="superpowers" aria-label="superpowers, Code"></a><a href="#p-mattpocock-skills" style="--h:19%;--c:var(--c0);--i:2" data-name="mattpocock-skills" aria-label="mattpocock-skills, Code"></a><a href="#p-andrej-karpathy-skills" style="--h:19%;--c:var(--c0);--i:3" data-name="andrej-karpathy-skills" aria-label="andrej-karpathy-skills, Code"></a><a href="#p-agent-skills" style="--h:20%;--c:var(--c0);--i:4" data-name="agent-skills" aria-label="agent-skills, Code"></a><a href="#p-ecc" style="--h:21%;--c:var(--c0);--i:5" data-name="ecc" aria-label="ecc, Code"></a><a href="#p-security-audit-skill" style="--h:23%;--c:var(--c0);--i:6" data-name="security-audit-skill" aria-label="security-audit-skill, Code"></a><a href="#p-caveman" style="--h:24%;--c:var(--c0);--i:7" data-name="caveman" aria-label="caveman, Code"></a><a href="#p-graphify" style="--h:26%;--c:var(--c0);--i:8" data-name="graphify" aria-label="graphify, Code"></a><a href="#p-vercel" style="--h:27%;--c:var(--c0);--i:9" data-name="vercel" aria-label="vercel, Code"></a><a href="#p-apify" style="--h:29%;--c:var(--c1);--i:10" data-name="apify" aria-label="apify, Research and data"></a><a href="#p-exa" style="--h:31%;--c:var(--c1);--i:11" data-name="exa" aria-label="exa, Research and data"></a><a href="#p-frontend-design" style="--h:33%;--c:var(--c2);--i:12" data-name="frontend-design" aria-label="frontend-design, Design"></a><a href="#p-design" style="--h:36%;--c:var(--c2);--i:13" data-name="design" aria-label="design, Design"></a><a href="#p-hallmark" style="--h:38%;--c:var(--c2);--i:14" data-name="hallmark" aria-label="hallmark, Design"></a><a href="#p-impeccable" style="--h:41%;--c:var(--c2);--i:15" data-name="impeccable" aria-label="impeccable, Design"></a><a href="#p-unslop" style="--h:43%;--c:var(--c2);--i:16" data-name="unslop" aria-label="unslop, Design"></a><a href="#p-taste-skill" style="--h:46%;--c:var(--c2);--i:17" data-name="taste-skill" aria-label="taste-skill, Design"></a><a href="#p-ui-ux-pro-max" style="--h:49%;--c:var(--c2);--i:18" data-name="ui-ux-pro-max" aria-label="ui-ux-pro-max, Design"></a><a href="#p-astryx" style="--h:52%;--c:var(--c2);--i:19" data-name="astryx" aria-label="astryx, Design"></a><a href="#p-21st" style="--h:55%;--c:var(--c2);--i:20" data-name="21st" aria-label="21st, Design"></a><a href="#p-animation-skills" style="--h:58%;--c:var(--c3);--i:21" data-name="animation-skills" aria-label="animation-skills, Video, graphics and sound"></a><a href="#p-lemo-opuscar" style="--h:61%;--c:var(--c3);--i:22" data-name="lemo-opuscar" aria-label="lemo-opuscar, Video, graphics and sound"></a><a href="#p-pixelfx" style="--h:65%;--c:var(--c3);--i:23" data-name="pixelfx" aria-label="pixelfx, Video, graphics and sound"></a><a href="#p-video-shotcraft" style="--h:68%;--c:var(--c3);--i:24" data-name="video-shotcraft" aria-label="video-shotcraft, Video, graphics and sound"></a><a href="#p-brag" style="--h:72%;--c:var(--c3);--i:25" data-name="brag" aria-label="brag, Video, graphics and sound"></a><a href="#p-anidoodle" style="--h:76%;--c:var(--c3);--i:26" data-name="anidoodle" aria-label="anidoodle, Video, graphics and sound"></a><a href="#p-earshot" style="--h:79%;--c:var(--c3);--i:27" data-name="earshot" aria-label="earshot, Video, graphics and sound"></a><a href="#p-moneyprinterturbo" style="--h:83%;--c:var(--c3);--i:28" data-name="moneyprinterturbo" aria-label="moneyprinterturbo, Video, graphics and sound"></a><a href="#p-youtube-agent-skill" style="--h:87%;--c:var(--c3);--i:29" data-name="youtube-agent-skill" aria-label="youtube-agent-skill, Video, graphics and sound"></a><a href="#p-blender-skills" style="--h:91%;--c:var(--c3);--i:30" data-name="blender-skills" aria-label="blender-skills, Video, graphics and sound"></a><a href="#p-ppt-master" style="--h:96%;--c:var(--c4);--i:31" data-name="ppt-master" aria-label="ppt-master, Documents and browser"></a><a href="#p-browser-use" style="--h:100%;--c:var(--c4);--i:32" data-name="browser-use" aria-label="browser-use, Documents and browser"></a></div>
-<div class="read"><ul class="legend"><li style="--c:var(--c0)"><a href="#code">Code</a></li><li style="--c:var(--c1)"><a href="#research-and-data">Research and data</a></li><li style="--c:var(--c2)"><a href="#design">Design</a></li><li style="--c:var(--c3)"><a href="#video-graphics-and-sound">Video, graphics and sound</a></li><li style="--c:var(--c4)"><a href="#documents-and-browser">Documents and browser</a></li></ul><p><span id="readout">33 entries</span> &middot; one bar each</p></div>
+<div class="read"><ul class="legend"><li style="--c:var(--c0)"><a href="#code">Code</a></li><li style="--c:var(--c1)"><a href="#research-and-data">Research and data</a></li><li style="--c:var(--c2)"><a href="#design">Design</a></li><li style="--c:var(--c3)"><a href="#video-graphics-and-sound">Video, graphics and sound</a></li><li style="--c:var(--c4)"><a href="#documents-and-browser">Documents and browser</a></li></ul><p><span id="readout">33 entries</span>, one bar each</p></div>
 </div>
 </div>
 <div class="ticker" aria-hidden="true"><div class="track"><span>ponytail</span><span>superpowers</span><span>mattpocock-skills</span><span>andrej-karpathy-skills</span><span>agent-skills</span><span>ecc</span><span>security-audit-skill</span><span>caveman</span><span>graphify</span><span>vercel</span><span>apify</span><span>exa</span><span>frontend-design</span><span>design</span><span>hallmark</span><span>impeccable</span><span>unslop</span><span>taste-skill</span><span>ui-ux-pro-max</span><span>astryx</span><span>21st</span><span>animation-skills</span><span>lemo-opuscar</span><span>pixelfx</span><span>video-shotcraft</span><span>brag</span><span>anidoodle</span><span>earshot</span><span>moneyprinterturbo</span><span>youtube-agent-skill</span><span>blender-skills</span><span>ppt-master</span><span>browser-use</span><span>ponytail</span><span>superpowers</span><span>mattpocock-skills</span><span>andrej-karpathy-skills</span><span>agent-skills</span><span>ecc</span><span>security-audit-skill</span><span>caveman</span><span>graphify</span><span>vercel</span><span>apify</span><span>exa</span><span>frontend-design</span><span>design</span><span>hallmark</span><span>impeccable</span><span>unslop</span><span>taste-skill</span><span>ui-ux-pro-max</span><span>astryx</span><span>21st</span><span>animation-skills</span><span>lemo-opuscar</span><span>pixelfx</span><span>video-shotcraft</span><span>brag</span><span>anidoodle</span><span>earshot</span><span>moneyprinterturbo</span><span>youtube-agent-skill</span><span>blender-skills</span><span>ppt-master</span><span>browser-use</span></div></div>
@@ -189,16 +198,16 @@ d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'l
 <section class="wrap" id="which">
 <div class="head"><h2>Which one to use</h2></div>
 <ul class="rows">
-<li class="rv"><a href="#p-andrej-karpathy-skills"><span class="need">Small and simple projects</span><strong>andrej-karpathy-skills</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
-<li class="rv"><a href="#p-superpowers"><span class="need">You want the agent to control everything</span><strong>superpowers</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
-<li class="rv"><a href="#p-mattpocock-skills"><span class="need">You want to control everything yourself</span><strong>mattpocock-skills</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
-<li class="rv"><a href="#p-ecc"><span class="need">For everything</span><strong>ecc</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
+<li class="rv"><a href="#p-andrej-karpathy-skills"><span class="need">Small and simple projects</span><strong>andrej-karpathy-skills</strong></a></li>
+<li class="rv"><a href="#p-superpowers"><span class="need">You want the agent to control everything</span><strong>superpowers</strong></a></li>
+<li class="rv"><a href="#p-mattpocock-skills"><span class="need">You want to control everything yourself</span><strong>mattpocock-skills</strong></a></li>
+<li class="rv"><a href="#p-ecc"><span class="need">For everything</span><strong>ecc</strong></a></li>
 </ul>
 </section>
 
 <section class="wrap" id="plugins">
 <div class="head"><div><h2>Plugins and skills</h2><p>Includes plugins from Claude Code and from my claude.ai account. Entries without a link have no source link here.</p></div></div>
-<div class="group" id="code" style="--c:var(--c0)"><div class="ghead"><h3><i aria-hidden="true"></i>Code</h3><span>10</span></div><ul class="cards">
+<div class="group" id="code" style="--c:var(--c0)"><div class="ghead"><h3>Code</h3><span>10</span></div><ul class="cards">
 <li class="card rv" id="p-ponytail"><div class="top"><h4><a href="https://github.com/DietrichGebert/ponytail">ponytail</a></h4><a class="go" href="https://github.com/DietrichGebert/ponytail" aria-label="ponytail source">&nearr;</a></div><p>Makes the agent write the smallest solution that works. <br>Prefers the standard library over new dependencies. <br>Can review a diff or a whole repo for bloat. <br>Good against over-engineering.</p></li>
 <li class="card rv" id="p-superpowers"><div class="top"><h4><a href="https://github.com/obra/superpowers">superpowers</a></h4><a class="go" href="https://github.com/obra/superpowers" aria-label="superpowers source">&nearr;</a></div><p>A full working method for the agent. <br>Brainstorms and writes a plan before coding. <br>Uses test-driven development and careful debugging. <br>Can hand tasks to subagents and review them.</p></li>
 <li class="card rv" id="p-mattpocock-skills"><div class="top"><h4><a href="https://github.com/mattpocock/skills">mattpocock-skills</a></h4><a class="go" href="https://github.com/mattpocock/skills" aria-label="mattpocock-skills source">&nearr;</a></div><p>Engineering skills you call when you want them. <br>Questions your idea until the spec is clear. <br>Covers TDD, code review and domain modelling. <br>You stay in charge of each step.</p></li>
@@ -210,11 +219,11 @@ d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'l
 <li class="card rv" id="p-graphify"><div class="top"><h4><a href="https://github.com/Graphify-Labs/graphify">graphify</a></h4><a class="go" href="https://github.com/Graphify-Labs/graphify" aria-label="graphify source">&nearr;</a></div><p>Turns a folder into a knowledge graph. <br>Reads code, docs, papers, images and videos. <br>Shows how files and ideas connect. <br>Saves searching through files again.</p></li>
 <li class="card rv" id="p-vercel"><div class="top"><h4><a href="https://github.com/vercel/vercel-plugin">vercel</a></h4><a class="go" href="https://github.com/vercel/vercel-plugin" aria-label="vercel source">&nearr;</a></div><p>Guides for building and deploying on Vercel. <br>Covers Next.js, AI SDK and functions. <br>Helps with env variables and domains. <br>Also covers building agents.</p></li>
 </ul></div>
-<div class="group" id="research-and-data" style="--c:var(--c1)"><div class="ghead"><h3><i aria-hidden="true"></i>Research and data</h3><span>2</span></div><ul class="cards">
+<div class="group" id="research-and-data" style="--c:var(--c1)"><div class="ghead"><h3>Research and data</h3><span>2</span></div><ul class="cards">
 <li class="card rv" id="p-apify"><div class="top"><h4><a href="https://github.com/apify/apify-claude-code-plugin">apify</a></h4><a class="go" href="https://github.com/apify/apify-claude-code-plugin" aria-label="apify source">&nearr;</a></div><p>Web scraping with ready-made Apify Actors. <br>Gets data from websites and social media. <br>Helps build your own Actors. <br>Needs an Apify account.</p></li>
 <li class="card rv" id="p-exa"><div class="top"><h4><a href="https://github.com/exa-labs/exa-mcp-server">exa</a></h4><a class="go" href="https://github.com/exa-labs/exa-mcp-server" aria-label="exa source">&nearr;</a></div><p>Web search made for AI agents. <br>Fetches full page content. <br>Runs research with several steps. <br>Good for finding current information.</p></li>
 </ul></div>
-<div class="group" id="design" style="--c:var(--c2)"><div class="ghead"><h3><i aria-hidden="true"></i>Design</h3><span>9</span></div><ul class="cards">
+<div class="group" id="design" style="--c:var(--c2)"><div class="ghead"><h3>Design</h3><span>9</span></div><ul class="cards">
 <li class="card rv" id="p-frontend-design"><div class="top"><h4><a href="https://github.com/anthropics/claude-plugins-official">frontend-design</a></h4><a class="go" href="https://github.com/anthropics/claude-plugins-official" aria-label="frontend-design source">&nearr;</a></div><p>Anthropic&#x27;s frontend design skill. <br>Picks a clear visual direction. <br>Writes working UI code. <br>Avoids the usual generic AI look.</p></li>
 <li class="card rv" id="p-design"><div class="top"><h4><a href="https://github.com/anthropics/knowledge-work-plugins">design</a></h4><a class="go" href="https://github.com/anthropics/knowledge-work-plugins" aria-label="design source">&nearr;</a></div><p>Helpers for designers. <br>Design critique and accessibility review. <br>UX writing and research summaries. <br>Handoff notes for developers.</p></li>
 <li class="card rv" id="p-hallmark"><div class="top"><h4><a href="https://github.com/Nutlope/hallmark">hallmark</a></h4><a class="go" href="https://github.com/Nutlope/hallmark" aria-label="hallmark source">&nearr;</a></div><p>Designs new websites and pages. <br>Blocks the usual AI design habits. <br>Gives each build its own direction. <br>Can also audit or redesign a page.</p></li>
@@ -225,7 +234,7 @@ d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'l
 <li class="card rv" id="p-astryx"><div class="top"><h4><a href="https://github.com/meta/astryx">astryx</a></h4><a class="go" href="https://github.com/meta/astryx" aria-label="astryx source">&nearr;</a></div><p>Connects the agent to the Astryx design system. <br>Used when building or changing UI. <br>Helps choose components and themes. <br>Works through the astryx command.</p></li>
 <li class="card rv" id="p-21st"><div class="top"><h4><a href="https://github.com/21st-dev/magic-mcp">21st</a></h4><a class="go" href="https://github.com/21st-dev/magic-mcp" aria-label="21st source">&nearr;</a></div><p>Finds UI components on 21st.dev. <br>Gets their code into your project. <br>Helps explore and review UI. <br>Includes the 21st MCP server.</p></li>
 </ul></div>
-<div class="group" id="video-graphics-and-sound" style="--c:var(--c3)"><div class="ghead"><h3><i aria-hidden="true"></i>Video, graphics and sound</h3><span>10</span></div><ul class="cards">
+<div class="group" id="video-graphics-and-sound" style="--c:var(--c3)"><div class="ghead"><h3>Video, graphics and sound</h3><span>10</span></div><ul class="cards">
 <li class="card rv" id="p-animation-skills"><div class="top"><h4><a href="https://github.com/artemnovitckii/claude-animation-skills">animation-skills</a></h4><a class="go" href="https://github.com/artemnovitckii/claude-animation-skills" aria-label="animation-skills source">&nearr;</a></div><p>Sixteen animation styles for reels. <br>Includes PS2, Minecraft, Vox and more. <br>No video footage needed. <br>Animations are made with code.</p></li>
 <li class="card rv" id="p-lemo-opuscar"><div class="top"><h4><a href="https://github.com/lemomo-ai/lemo-opuscar">lemo-opuscar</a></h4><a class="go" href="https://github.com/lemomo-ai/lemo-opuscar" aria-label="lemo-opuscar source">&nearr;</a></div><p>Makes short films entirely in code. <br>Many art styles, such as watercolor. <br>The agent directs, draws and scores. <br>Good for explainers and promos.</p></li>
 <li class="card rv" id="p-pixelfx"><div class="top"><h4><a href="https://github.com/patch-gg/pixelfx">pixelfx</a></h4><a class="go" href="https://github.com/patch-gg/pixelfx" aria-label="pixelfx source">&nearr;</a></div><p>Pixel art effects written as code. <br>Hundreds of ready-made effects. <br>Exports sprite sheets for games. <br>Can also create new effects.</p></li>
@@ -237,7 +246,7 @@ d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'l
 <li class="card rv" id="p-youtube-agent-skill"><div class="top"><h4><a href="https://github.com/Jakeschincariol/youtube-agent-skill">youtube-agent-skill</a></h4><a class="go" href="https://github.com/Jakeschincariol/youtube-agent-skill" aria-label="youtube-agent-skill source">&nearr;</a></div><p>Eleven skills for running a YouTube channel. <br>Scripts, titles and thumbnails. <br>Finds where viewers stop watching. <br>Cuts Shorts and plans the week.</p></li>
 <li class="card rv" id="p-blender-skills"><div class="top"><h4>blender-skills</h4></div><p>95 Blender guides in one skill. <br>Modelling, materials and lighting. <br>Rigging and animation. <br>Also covers game assets.</p></li>
 </ul></div>
-<div class="group" id="documents-and-browser" style="--c:var(--c4)"><div class="ghead"><h3><i aria-hidden="true"></i>Documents and browser</h3><span>2</span></div><ul class="cards">
+<div class="group" id="documents-and-browser" style="--c:var(--c4)"><div class="ghead"><h3>Documents and browser</h3><span>2</span></div><ul class="cards">
 <li class="card rv" id="p-ppt-master"><div class="top"><h4><a href="https://github.com/hugohe3/ppt-master">ppt-master</a></h4><a class="go" href="https://github.com/hugohe3/ppt-master" aria-label="ppt-master source">&nearr;</a></div><p>Makes editable PowerPoint decks. <br>Starts from PDF, DOCX, URL or Markdown. <br>Uses real shapes and charts. <br>Can fill your own template.</p></li>
 <li class="card rv" id="p-browser-use"><div class="top"><h4><a href="https://github.com/browser-use/browser-harness">browser-use</a></h4><a class="go" href="https://github.com/browser-use/browser-harness" aria-label="browser-use source">&nearr;</a></div><p>Controls a real browser. <br>Clicks, types and takes screenshots. <br>Useful for testing and site tasks. <br>A local skill, not a plugin.</p></li>
 </ul></div>
@@ -288,6 +297,15 @@ Never use these on your own. Use one only when I say its name. If it is not inst
 <h2>My review of the browser tools</h2>
 <p>For rebuilding a basic site, I find Firecrawl the best choice. For complex sites, browser harness and Claude in Chrome both do better, but browser harness usually takes more time and tokens than Claude in Chrome.</p>
 <p>Browser harness is also useful for searching and for doing tasks in the browser. For a repetitive task, such as following 50 people on Instagram, I find it much faster than the Claude in Chrome extension, which often stops to take screenshots.</p>
+<h3 class="th">Where to use each tool</h3>
+<div class="tbl" role="region" aria-label="Where to use each tool" tabindex="0"><table><thead><tr><th scope="col">Tool</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row">Firecrawl</th><td>Rebuilding basic sites</td></tr><tr><th scope="row">Claude in Chrome</th><td>Rebuilding complex sites</td></tr><tr><th scope="row">Browser harness</th><td>Complex sites, searching and repetitive browser tasks</td></tr><tr><th scope="row">Exa</th><td>General searching and fetching pages, and when exact wording matters</td></tr><tr><th scope="row">Claude search</th><td>Basic searches, where the chat should stay small</td></tr></tbody></table></div>
+<h3 class="th">Test 1: consultant website</h3>
+<div class="tbl" role="region" aria-label="Test 1: consultant website" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Browser harness</th><th scope="col">Claude in Chrome</th><th scope="col">Firecrawl</th></tr></thead><tbody><tr><th scope="row">Total tokens</th><td>2,760,951</td><td>1,590,203</td><td>1,128,220</td></tr><tr><th scope="row">Time</th><td>8m 26s</td><td>3m 6s</td><td>2m 13s</td></tr><tr><th scope="row">Cost at API list price</th><td>$0.90</td><td>$0.73</td><td>$0.59</td></tr></tbody></table></div>
+<h3 class="th">Test 2: homepage recreation</h3>
+<div class="tbl" role="region" aria-label="Test 2: homepage recreation" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Browser harness</th><th scope="col">Claude in Chrome</th><th scope="col">Firecrawl</th></tr></thead><tbody><tr><th scope="row">Total tokens</th><td>2,899,562</td><td>2,868,036</td><td>2,456,333</td></tr><tr><th scope="row">Time</th><td>11m 34s</td><td>4m 58s</td><td>4m 5s</td></tr><tr><th scope="row">Cost at API list price</th><td>$0.97</td><td>$0.93</td><td>$0.88</td></tr></tbody></table></div>
+<h3 class="th">Test 3: Exa and Claude search</h3>
+<div class="tbl" role="region" aria-label="Test 3: Exa and Claude search" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Exa</th><th scope="col">Claude search</th></tr></thead><tbody><tr><th scope="row">Tokens added to chat</th><td>about 24,100</td><td>about 4,600</td></tr><tr><th scope="row">Total visible tokens</th><td>about 24,100</td><td>about 52,700</td></tr><tr><th scope="row">Tool time</th><td>7s</td><td>29s</td></tr></tbody></table></div>
+<p>Each test was run once, so small differences may be chance.</p>
 <p><a href="https://github.com/Darain-Brit-A/my-claude-setup/tree/main/tests">Read the test reports</a></p>
 </section>
 <section class="wrap" id="install">
@@ -331,7 +349,7 @@ Never use these on your own. Use one only when I say its name. If it is not inst
 <div class="wrap"><div class="end">
 <h2>Take what is useful</h2>
 <p>The setup is on GitHub.</p>
-<a class="btn" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub <span aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub</a>
 </div></div>
 </main>
 <footer class="wrap">
