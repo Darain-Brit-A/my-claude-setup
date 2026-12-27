@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Claude setup</title>
+<style>
+:root { --bg:#faf9f6; --fg:#1f1e1b; --mute:#66635c; --line:#dedbd3; --link:#9a3f1d; --box:#f1efe9; }
+@media (prefers-color-scheme: dark) { :root { --bg:#171614; --fg:#ebe8e1; --mute:#a5a198; --line:#34322d; --link:#f09a72; --box:#201f1c; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, sans-serif; }
+main { max-width:720px; margin:auto; padding:48px 20px 80px; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+h2 { font-size:1.2rem; margin:40px 0 8px; }
+p { color:var(--mute); margin:0 0 8px; }
+a { color:var(--link); }
+ul { list-style:none; padding:0; margin:0; }
+li { display:grid; grid-template-columns:200px 1fr; gap:4px 16px; padding:10px 0; border-bottom:1px solid var(--line); }
+li span { color:var(--mute); }
+pre { background:var(--box); padding:16px; border-radius:8px; overflow-x:auto; font-size:13px; }
+pre.wrap { white-space:pre-wrap; }
+@media (max-width:520px) { li { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>My Claude setup</h1>
+<p>The instructions, plugins and skills I use with Claude Code.</p>
+<p><a href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub</a></p>
+<h2>Skills</h2><ul><li><a href="https://github.com/JuliusBrussee/caveman">caveman</a><span>Short replies that save tokens. Used on every reply.</span></li><li><a href="https://github.com/Graphify-Labs/graphify">graphify</a><span>Knowledge graph of a codebase. Used for codebase work.</span></li><li><a href="https://github.com/browser-use/browser-harness">browser-use</a><span>Direct control of a real browser.</span></li><li><a href="https://github.com/Nutlope/hallmark">hallmark (local copy)</a><span>Same skill as the hallmark plugin.</span></li><li><a href="https://github.com/hugohe3/ppt-master">ppt-master</a><span>Editable PowerPoint decks from documents.</span></li></ul><h2>Code plugins</h2><ul><li><a href="https://github.com/DietrichGebert/ponytail">ponytail</a><span>Keeps code small and avoids over-building</span></li><li><a href="https://github.com/anthropics/claude-plugins-official">superpowers</a><span>Workflows for planning, debugging and testing</span></li><li><a href="https://github.com/anthropics/claude-plugins-official">mattpocock-skills</a><span>TypeScript and engineering practice skills</span></li><li><a href="https://github.com/forrestchang/andrej-karpathy-skills">andrej-karpathy-skills</a><span>Guidelines against common LLM coding mistakes</span></li><li><a href="https://github.com/addyosmani/agent-skills">agent-skills</a><span>Production engineering skills</span></li><li><a href="https://github.com/affaan-m/ECC">ecc</a><span>Large set of agents, commands and skills</span></li></ul><h2>Design plugins</h2><ul><li><a href="https://github.com/Nutlope/hallmark">hallmark</a><span>New pages that do not look generated</span></li><li><a href="https://github.com/pbakaus/impeccable">impeccable</a><span>Design, critique and polish of frontends</span></li><li><a href="https://github.com/heydamir/unslop">unslop</a><span>Removes the AI-generated look from a UI</span></li><li><a href="https://github.com/Leonxlnx/taste-skill">taste-skill</a><span>Better visual taste and copy</span></li><li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a><span>UI and UX styles, palettes and components</span></li><li><a href="https://github.com/meta/astryx">astryx</a><span>Astryx design system skill</span></li><li><a href="https://github.com/21st-dev/magic-mcp">21st</a><span>UI component search and generation</span></li></ul><h2>Video and graphics plugins</h2><ul><li><a href="https://github.com/artemnovitckii/claude-animation-skills">animation-skills</a><span>Animation styles for explainer videos</span></li><li><a href="https://github.com/lemomo-ai/lemo-opuscar">lemo-opuscar</a><span>Video and motion graphics</span></li><li><a href="https://github.com/patch-gg/pixelfx">pixelfx</a><span>Pixel visual effects</span></li></ul><h2>Other plugins</h2><ul><li><a href="https://github.com/latent-spaces/brag">brag</a><span>The brag skill</span></li></ul>
+<h2>CLAUDE.md</h2>
+<p>My global instructions.</p>
+<pre class="wrap"># Always
+- Use the caveman skill for every reply.
+- Use the graphify skill for codebase work. If graphify-out/ exists, check the graph before searching files.
+
+# Only when I name it
+Never use these on your own. Use one only when I say its name. If it is not installed, tell me.
+- Code: ponytail, superpowers, mattpocock-skills, andrej-karpathy-skills, agent-skills, security-audit, ecc
+- Design: hallmark, impeccable, unslop, taste-skill, ui-ux-pro-max, frontend-design, design
+- Video and graphics: animation-skills, lemo-opuscar, pixelfx
+
+# How to work
+- Before building anything new or large, ask me up to 4 questions about goal, features, design and tech choices. Wait for my answers.
+- For small fixes, ask only if something is unclear.
+- Ask when there is more than one good way, and say which one you recommend.
+- While working, if you must guess something important, stop and ask.
+- Read the related code before changing it.
+- If the request is unclear, ask one question first.
+- Make the smallest change that fully solves it. No extra features or refactors.
+- Follow the project&#x27;s existing style. Ask before adding a dependency.
+- For bugs, fix the root cause, not the symptom.
+- Run the tests or the app to check. Never say it works if you did not check.
+
+# Safety
+- Never put keys or passwords in code or commits. Use .env and keep it in .gitignore.
+- Ask before deleting files, dropping data, force pushing or deploying.
+
+# Git
+- Commit after every change with a short clear message.
+- Do not push unless I ask.
+
+# Reply style
+- While working, show each step as one short line.
+- No explanations, code dumps or file lists between steps.
+- Show warnings and questions in full sentences.
+- At the end: what was done, what was not tested, what I must do. 8 lines at most.
+- Use the caveman skill for all of it.</pre>
+<h2>Install the plugins</h2>
+<p>Run inside Claude Code, one line at a time.</p>
+<pre>/plugin marketplace add DietrichGebert/ponytail
+/plugin marketplace add anthropics/claude-plugins-official
+/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin marketplace add addyosmani/agent-skills
+/plugin marketplace add https://github.com/affaan-m/ECC.git
+/plugin marketplace add Nutlope/hallmark
+/plugin marketplace add pbakaus/impeccable
+/plugin marketplace add heydamir/unslop
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin marketplace add meta/astryx
+/plugin marketplace add 21st-dev/magic-mcp
+/plugin marketplace add artemnovitckii/claude-animation-skills
+/plugin marketplace add lemomo-ai/lemo-opuscar
+/plugin marketplace add patch-gg/pixelfx
+/plugin marketplace add latent-spaces/brag
+/plugin install ponytail@ponytail
+/plugin install superpowers@claude-plugins-official
+/plugin install mattpocock-skills@claude-plugins-official
+/plugin install andrej-karpathy-skills@karpathy-skills
+/plugin install agent-skills@addy-agent-skills
+/plugin install ecc@ecc
+/plugin install hallmark@hallmark
+/plugin install impeccable@impeccable
+/plugin install unslop@heydamir
+/plugin install taste-skill@taste-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+/plugin install astryx@astryx
+/plugin install 21st@21st-dev
+/plugin install animation-skills@claude-animation-skills
+/plugin install lemo-opuscar@lemolab
+/plugin install pixelfx@pixelfx
+/plugin install brag@brag</pre>
+<p>Skills and plugins belong to their authors. This page only links to them.</p>
+</main>
+</body>
+</html>
