@@ -3,6 +3,12 @@
 **Date:** 2026-12-27
 **Task:** recreate the homepage layout of nirvanacanada.com as a static HTML, CSS and JS page with placeholder brand, text and images.
 
+## My review
+
+For rebuilding a basic site, I find Firecrawl the best choice. For complex sites, browser harness and Claude in Chrome both do better, but browser harness usually takes more time and tokens than Claude in Chrome.
+
+Browser harness is also useful for searching and for doing tasks in the browser. For a repetitive task, such as following 50 people on Instagram, I find it much faster than the Claude in Chrome extension, which often stops to take screenshots.
+
 ## Summary
 
 - All three tools produced a working page.

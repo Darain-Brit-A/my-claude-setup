@@ -1,5 +1,11 @@
 # Browser tool comparison: one website, three builds
 
+## My review
+
+For rebuilding a basic site, I find Firecrawl the best choice. For complex sites, browser harness and Claude in Chrome both do better, but browser harness usually takes more time and tokens than Claude in Chrome.
+
+Browser harness is also useful for searching and for doing tasks in the browser. For a repetitive task, such as following 50 people on Instagram, I find it much faster than the Claude in Chrome extension, which often stops to take screenshots.
+
 ## Verdict
 
 **Claude in Chrome** gave the best-looking result for a middle cost. This is a judgement from the top two screens of each page at desktop width, not a full design review.
