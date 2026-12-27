@@ -2,6 +2,10 @@
 
 Date: 27 December 2026
 
+## My review
+
+I find Exa a good choice for general searching and fetching pages. For basic searches, I prefer Claude search because it uses fewer tokens in my chat.
+
 ## Verdict
 
 Exa did better on this task. It found the release details faster and with fewer total tokens.
