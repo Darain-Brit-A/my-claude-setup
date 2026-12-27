@@ -4,34 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Claude setup</title>
+<meta name="description" content="The instructions, plugins and skills I use with Claude.">
+<link rel="icon" href="data:,">
 <style>
-:root { --bg:#faf9f6; --fg:#1f1e1b; --mute:#66635c; --line:#dedbd3; --link:#9a3f1d; --box:#f1efe9; }
-@media (prefers-color-scheme: dark) { :root { --bg:#171614; --fg:#ebe8e1; --mute:#a5a198; --line:#34322d; --link:#f09a72; --box:#201f1c; } }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, sans-serif; }
-main { max-width:720px; margin:auto; padding:48px 20px 80px; }
-h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
-h2 { font-size:1.2rem; margin:40px 0 8px; }
-p { color:var(--mute); margin:0 0 8px; }
-a { color:var(--link); }
-ul { list-style:none; padding:0; margin:0; }
-li { display:grid; grid-template-columns:200px 1fr; gap:4px 16px; padding:10px 0; border-bottom:1px solid var(--line); }
-li span { color:var(--mute); }
-pre { background:var(--box); padding:16px; border-radius:8px; overflow-x:auto; font-size:13px; }
-pre.wrap { white-space:pre-wrap; }
-.tips li { grid-template-columns:1fr auto; }
-.note { margin-top:32px; }
-@media (max-width:520px) { li { grid-template-columns:1fr; } }
+:root{--bg:#fff;--fg:#0c0c0e;--mute:#5f6067;--soft:#f5f5f3;--line:#e7e7e4;--btn:#0c0c0e;--btnfg:#fff;
+--c0:#c2410c;--c1:#be185d;--c2:#6d28d9;--c3:#1d4ed8;--c4:#0f766e;
+--sans:"Instrument Sans","Inter Tight",Inter,"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+--mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
+:root[data-theme=dark]{--bg:#0c0c0e;--fg:#f4f4f2;--mute:#a3a4ab;--soft:#161619;--line:#27272c;--btn:#f4f4f2;--btnfg:#0c0c0e;
+--c0:#fb923c;--c1:#f472b6;--c2:#a78bfa;--c3:#60a5fa;--c4:#2dd4bf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:var(--btn);color:var(--btnfg);padding:8px 14px;border-radius:8px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.brand{font-weight:650;font-size:19px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand b{display:grid;grid-template-columns:5px 5px;gap:2px}.brand b i{width:5px;height:5px;background:var(--fg);border-radius:1px}.brand b i:nth-child(2){border-radius:50%;background:var(--c0)}
+nav ul{display:flex;gap:28px}
+nav a{text-decoration:none;font-size:15px;font-weight:500}
+nav a:hover{color:var(--mute)}
+.acts{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 15px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+.icon{width:44px;padding:0;justify-content:center}
+#menu{display:none}
+
+.hero{text-align:center;padding-top:72px}
+.status{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.status i{width:8px;height:8px;border-radius:50%;background:#22a45d;box-shadow:0 0 0 4px #22a45d22}
+h1{font-size:clamp(46px,9.4vw,112px);line-height:1;letter-spacing:-.055em;font-weight:550;margin:22px 0 24px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:34ch;margin:0 auto 32px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+.chart{margin-top:64px}
+.plot{display:flex;align-items:flex-end;justify-content:space-between;height:190px;border-bottom:1px solid var(--line)}
+.plot a{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.plot a::before{content:"";width:min(3px,60%);height:var(--h);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 15%,transparent));border-radius:3px 3px 0 0;transform-origin:bottom;transition:width .15s}
+.plot a:hover::before,.plot a:focus-visible::before{width:80%}
+.js .plot a::before{animation:grow .8s cubic-bezier(.2,.7,.2,1) calc(var(--i)*22ms) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.read{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:14px;font-size:14px;color:var(--mute);text-align:left;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px}
+.legend li{display:flex;align-items:center;gap:7px}.legend li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.legend a{text-decoration:none}.legend a:hover{text-decoration:underline}
+#readout{color:var(--fg);font-weight:600}
+
+.ticker{margin-top:56px;overflow:hidden;border-block:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;width:max-content;animation:slide 90s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.track span{padding:0 28px;font-size:20px;font-weight:600;letter-spacing:-.03em;color:var(--mute);white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding-top:128px}
+.statement{font-size:clamp(28px,4.4vw,50px);line-height:1.18;letter-spacing:-.035em;max-width:22em;font-weight:500}
+.statement span{transition:color .25s}
+.js .statement span{color:color-mix(in srgb,var(--fg) 22%,var(--bg))}
+.js .statement span.on{color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.stats div{border-top:1px solid var(--line);padding-top:22px}
+.stats b{display:block;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.055em;font-weight:550}
+.stats span{color:var(--mute);font-size:15px}
+
+h2{font-size:clamp(34px,4.6vw,52px);line-height:1.08;letter-spacing:-.04em;font-weight:550}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--mute);margin-top:14px;font-size:18px;max-width:52ch}
+
+.rows{border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:1fr 1fr 44px;gap:16px;align-items:center;padding:30px 0;text-decoration:none;transition:padding .25s,background .25s}
+.rows a:hover{background:var(--soft);padding-inline:18px}
+.rows strong{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.04em;font-weight:550;line-height:1.15;overflow-wrap:anywhere}
+.need{color:var(--mute);font-size:17px}
+.go{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;text-decoration:none;background:var(--bg)}
+
+.group{margin-top:64px}
+.group:first-of-type{margin-top:0}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.ghead h3{font-size:24px;letter-spacing:-.025em;font-weight:600;display:flex;align-items:center;gap:12px}
+.ghead i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ghead span{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0;transition:border-color .2s,box-shadow .2s,opacity .6s,transform .6s}
+.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 14px 32px -22px #0006}
+.card:target{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:40px;margin-bottom:12px}
+h4{font-size:21px;letter-spacing:-.025em;font-weight:600;min-width:0;overflow-wrap:anywhere}
+h4 a{text-decoration:none}h4 a:hover{text-decoration:underline}
+.card p{color:var(--mute);font-size:15px}
+.card:hover .go{background:var(--btn);color:var(--btnfg)}
+
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 12px 22px;border-bottom:1px solid var(--line);font:500 14px var(--mono)}
+pre{margin:0;padding:24px 22px;font:13px/1.75 var(--mono);overflow-x:auto}
+pre.wrapped{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.end{margin-top:128px;background:#0c0c0e;color:#fff;border-radius:28px;text-align:center;padding:88px 24px;border:1px solid #27272c}
+.end p{color:#b9bac1;margin:18px auto 30px;max-width:48ch}
+.end .btn{background:#fff;color:#0c0c0e;border-color:#fff}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:32px 0 100px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer p{max-width:56ch}
+
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv{transition:opacity .6s,transform .6s,border-color .2s,box-shadow .2s}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+ #menu{display:inline-flex}
+ nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+ nav.open{display:block}
+ nav ul{flex-direction:column;gap:0}
+ nav a{display:block;padding:12px 0;font-size:18px}
+ .acts .gh{display:none}
+ section{padding-top:88px}
+ .end{margin-top:88px}
+}
+@media (max-width:600px){
+ .hero{padding-top:44px}
+ .plot{height:130px}
+ .rows a{grid-template-columns:1fr 40px;gap:4px 12px;padding:22px 0}
+ .rows .need{grid-column:1}.rows strong{grid-column:1}.rows .go{grid-column:2;grid-row:1/3}
+ .stats{grid-template-columns:1fr;gap:18px;margin-top:40px}
+ pre{padding:18px 16px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
+ .js .statement span{color:var(--fg)}
+ .ticker{display:none}
+}
 </style>
+<script>
+(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}
+d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.classList.add('js')})();
+</script>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#main"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b>My Claude setup</a>
+<nav id="nav" aria-label="Sections"><ul>
+<li><a href="#which">Which one</a></li>
+<li><a href="#plugins">Plugins and skills</a></li>
+<li><a href="#claude-md">CLAUDE.md</a></li>
+<li><a href="#install">Install</a></li>
+</ul></nav>
+<div class="acts">
+<button class="btn icon" id="theme" type="button" aria-label="Switch colour theme">&#9681;</button>
+<a class="btn dark gh" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub</a>
+<button class="btn dark" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="wrap hero">
+<p class="status"><i aria-hidden="true"></i>33 plugins and skills listed</p>
 <h1>My Claude setup</h1>
-<p>The instructions, plugins and skills I use with Claude.</p>
-<p><a href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub</a></p>
-<h2>Which one to use</h2><ul class="tips"><li><span>Small and simple projects</span><strong>andrej-karpathy-skills</strong></li><li><span>You want the agent to control everything</span><strong>superpowers</strong></li><li><span>You want to control everything yourself</span><strong>mattpocock-skills</strong></li><li><span>For everything</span><strong>ecc</strong></li></ul><p class="note">Includes plugins from Claude Code and from my claude.ai account. Entries without a link have no source link here.</p><h2>Code</h2><ul><li><div><a href="https://github.com/DietrichGebert/ponytail">ponytail</a></div><span>Makes the agent write the smallest solution that works.<br>Prefers the standard library over new dependencies.<br>Can review a diff or a whole repo for bloat.<br>Good against over-engineering.</span></li><li><div><a href="https://github.com/obra/superpowers">superpowers</a></div><span>A full working method for the agent.<br>Brainstorms and writes a plan before coding.<br>Uses test-driven development and careful debugging.<br>Can hand tasks to subagents and review them.</span></li><li><div><a href="https://github.com/mattpocock/skills">mattpocock-skills</a></div><span>Engineering skills you call when you want them.<br>Questions your idea until the spec is clear.<br>Covers TDD, code review and domain modelling.<br>You stay in charge of each step.</span></li><li><div><a href="https://github.com/forrestchang/andrej-karpathy-skills">andrej-karpathy-skills</a></div><span>One short set of coding rules.<br>Keeps changes small and focused.<br>Makes the agent state its assumptions.<br>Asks for a clear check that the work is done.</span></li><li><div><a href="https://github.com/addyosmani/agent-skills">agent-skills</a></div><span>Production engineering skills from spec to ship.<br>Covers testing, security, performance and CI.<br>Includes reviewer and auditor agents.<br>Useful when code must hold up in real use.</span></li><li><div><a href="https://github.com/affaan-m/ECC">ecc</a></div><span>A very large kit of agents, commands and skills.<br>Has reviewers and build fixers for many languages.<br>Adds hooks, rules and planning workflows.<br>Covers almost any kind of task.</span></li><li><div><strong>security-audit-skill</strong></div><span>Security review of code, APIs and services.<br>Can check one change or a whole codebase.<br>Looks for vulnerabilities and explains them.<br>Full audits run only when asked.</span></li><li><div><a href="https://github.com/JuliusBrussee/caveman">caveman</a></div><span>Short replies with no filler.<br>Uses fewer tokens per answer.<br>Code, commands and errors stay exact.<br>Also has small coding workflow skills.</span></li><li><div><a href="https://github.com/Graphify-Labs/graphify">graphify</a></div><span>Turns a folder into a knowledge graph.<br>Reads code, docs, papers, images and videos.<br>Shows how files and ideas connect.<br>Saves searching through files again.</span></li><li><div><a href="https://github.com/vercel/vercel-plugin">vercel</a></div><span>Guides for building and deploying on Vercel.<br>Covers Next.js, AI SDK and functions.<br>Helps with env variables and domains.<br>Also covers building agents.</span></li></ul><h2>Research and data</h2><ul><li><div><a href="https://github.com/apify/apify-claude-code-plugin">apify</a></div><span>Web scraping with ready-made Apify Actors.<br>Gets data from websites and social media.<br>Helps build your own Actors.<br>Needs an Apify account.</span></li><li><div><a href="https://github.com/exa-labs/exa-mcp-server">exa</a></div><span>Web search made for AI agents.<br>Fetches full page content.<br>Runs research with several steps.<br>Good for finding current information.</span></li></ul><h2>Design</h2><ul><li><div><a href="https://github.com/anthropics/claude-plugins-official">frontend-design</a></div><span>Anthropic&#x27;s frontend design skill.<br>Picks a clear visual direction.<br>Writes working UI code.<br>Avoids the usual generic AI look.</span></li><li><div><a href="https://github.com/anthropics/knowledge-work-plugins">design</a></div><span>Helpers for designers.<br>Design critique and accessibility review.<br>UX writing and research summaries.<br>Handoff notes for developers.</span></li><li><div><a href="https://github.com/Nutlope/hallmark">hallmark</a></div><span>Designs new websites and pages.<br>Blocks the usual AI design habits.<br>Gives each build its own direction.<br>Can also audit or redesign a page.</span></li><li><div><a href="https://github.com/pbakaus/impeccable">impeccable</a></div><span>Improves the quality of frontends.<br>Commands for critique, audit and polish.<br>Detects common design mistakes.<br>Works on websites and apps.</span></li><li><div><a href="https://github.com/heydamir/unslop">unslop</a></div><span>Fixes UI that looks AI-made.<br>Corrects spacing, color, icons and type.<br>Finds a direction from the product itself.<br>Works on React, Tailwind, HTML and CSS.</span></li><li><div><a href="https://github.com/Leonxlnx/taste-skill">taste-skill</a></div><span>Builds and reviews distinctive websites.<br>Gives each brief its own art direction.<br>Writes plain interface copy.<br>Checks the result in a browser.</span></li><li><div><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a></div><span>A searchable UI and UX library.<br>Styles, color palettes and font pairs.<br>Supports React, Vue, Flutter and more.<br>Also does banners, brands and slides.</span></li><li><div><a href="https://github.com/meta/astryx">astryx</a></div><span>Connects the agent to the Astryx design system.<br>Used when building or changing UI.<br>Helps choose components and themes.<br>Works through the astryx command.</span></li><li><div><a href="https://github.com/21st-dev/magic-mcp">21st</a></div><span>Finds UI components on 21st.dev.<br>Gets their code into your project.<br>Helps explore and review UI.<br>Includes the 21st MCP server.</span></li></ul><h2>Video, graphics and sound</h2><ul><li><div><a href="https://github.com/artemnovitckii/claude-animation-skills">animation-skills</a></div><span>Sixteen animation styles for reels.<br>Includes PS2, Minecraft, Vox and more.<br>No video footage needed.<br>Animations are made with code.</span></li><li><div><a href="https://github.com/lemomo-ai/lemo-opuscar">lemo-opuscar</a></div><span>Makes short films entirely in code.<br>Many art styles, such as watercolor.<br>The agent directs, draws and scores.<br>Good for explainers and promos.</span></li><li><div><a href="https://github.com/patch-gg/pixelfx">pixelfx</a></div><span>Pixel art effects written as code.<br>Hundreds of ready-made effects.<br>Exports sprite sheets for games.<br>Can also create new effects.</span></li><li><div><strong>video-shotcraft</strong></div><span>Cinematic product videos with Remotion.<br>Captures real pages from your app.<br>Uses shot cards and a promo template.<br>Syncs cuts to music and sound.</span></li><li><div><a href="https://github.com/latent-spaces/brag">brag</a></div><span>Turns your project into a launch video.<br>Reads the project code directly.<br>Adds music and motion.<br>Also writes text to share with it.</span></li><li><div><strong>anidoodle</strong></div><span>Drawings and animations made with code.<br>Offers 32 visual styles.<br>Adds scores, narration and subtitles.<br>Also gives drawing lessons.</span></li><li><div><strong>earshot</strong></div><span>Creates sound for apps, games and videos.<br>Clicks, footsteps, rain and many more.<br>Can build a soundtrack from licensed recordings.<br>Useful when no audio file is at hand.</span></li><li><div><strong>moneyprinterturbo</strong></div><span>Makes a finished video from a topic.<br>Also works from your own script.<br>Adds voice-over and stock footage.<br>Uses the MoneyPrinterTurbo tool.</span></li><li><div><a href="https://github.com/Jakeschincariol/youtube-agent-skill">youtube-agent-skill</a></div><span>Eleven skills for running a YouTube channel.<br>Scripts, titles and thumbnails.<br>Finds where viewers stop watching.<br>Cuts Shorts and plans the week.</span></li><li><div><strong>blender-skills</strong></div><span>95 Blender guides in one skill.<br>Modelling, materials and lighting.<br>Rigging and animation.<br>Also covers game assets.</span></li></ul><h2>Documents and browser</h2><ul><li><div><a href="https://github.com/hugohe3/ppt-master">ppt-master</a></div><span>Makes editable PowerPoint decks.<br>Starts from PDF, DOCX, URL or Markdown.<br>Uses real shapes and charts.<br>Can fill your own template.</span></li><li><div><a href="https://github.com/browser-use/browser-harness">browser-use</a></div><span>Controls a real browser.<br>Clicks, types and takes screenshots.<br>Useful for testing and site tasks.<br>A local skill, not a plugin.</span></li></ul>
-<h2>CLAUDE.md</h2>
-<p>My global instructions.</p>
-<pre class="wrap"># Always
+<p class="lead">The instructions, plugins and skills I use with Claude.</p>
+<div class="cta"><a class="btn dark" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub <span aria-hidden="true">&rarr;</span></a><a class="btn" href="#plugins">See the list</a></div>
+<div class="chart">
+<div class="plot" role="group" aria-label="One bar for each plugin or skill"><a href="#p-ponytail" style="--h:18%;--c:var(--c0);--i:0" data-name="ponytail" aria-label="ponytail, Code"></a><a href="#p-superpowers" style="--h:18%;--c:var(--c0);--i:1" data-name="superpowers" aria-label="superpowers, Code"></a><a href="#p-mattpocock-skills" style="--h:19%;--c:var(--c0);--i:2" data-name="mattpocock-skills" aria-label="mattpocock-skills, Code"></a><a href="#p-andrej-karpathy-skills" style="--h:19%;--c:var(--c0);--i:3" data-name="andrej-karpathy-skills" aria-label="andrej-karpathy-skills, Code"></a><a href="#p-agent-skills" style="--h:20%;--c:var(--c0);--i:4" data-name="agent-skills" aria-label="agent-skills, Code"></a><a href="#p-ecc" style="--h:21%;--c:var(--c0);--i:5" data-name="ecc" aria-label="ecc, Code"></a><a href="#p-security-audit-skill" style="--h:23%;--c:var(--c0);--i:6" data-name="security-audit-skill" aria-label="security-audit-skill, Code"></a><a href="#p-caveman" style="--h:24%;--c:var(--c0);--i:7" data-name="caveman" aria-label="caveman, Code"></a><a href="#p-graphify" style="--h:26%;--c:var(--c0);--i:8" data-name="graphify" aria-label="graphify, Code"></a><a href="#p-vercel" style="--h:27%;--c:var(--c0);--i:9" data-name="vercel" aria-label="vercel, Code"></a><a href="#p-apify" style="--h:29%;--c:var(--c1);--i:10" data-name="apify" aria-label="apify, Research and data"></a><a href="#p-exa" style="--h:31%;--c:var(--c1);--i:11" data-name="exa" aria-label="exa, Research and data"></a><a href="#p-frontend-design" style="--h:33%;--c:var(--c2);--i:12" data-name="frontend-design" aria-label="frontend-design, Design"></a><a href="#p-design" style="--h:36%;--c:var(--c2);--i:13" data-name="design" aria-label="design, Design"></a><a href="#p-hallmark" style="--h:38%;--c:var(--c2);--i:14" data-name="hallmark" aria-label="hallmark, Design"></a><a href="#p-impeccable" style="--h:41%;--c:var(--c2);--i:15" data-name="impeccable" aria-label="impeccable, Design"></a><a href="#p-unslop" style="--h:43%;--c:var(--c2);--i:16" data-name="unslop" aria-label="unslop, Design"></a><a href="#p-taste-skill" style="--h:46%;--c:var(--c2);--i:17" data-name="taste-skill" aria-label="taste-skill, Design"></a><a href="#p-ui-ux-pro-max" style="--h:49%;--c:var(--c2);--i:18" data-name="ui-ux-pro-max" aria-label="ui-ux-pro-max, Design"></a><a href="#p-astryx" style="--h:52%;--c:var(--c2);--i:19" data-name="astryx" aria-label="astryx, Design"></a><a href="#p-21st" style="--h:55%;--c:var(--c2);--i:20" data-name="21st" aria-label="21st, Design"></a><a href="#p-animation-skills" style="--h:58%;--c:var(--c3);--i:21" data-name="animation-skills" aria-label="animation-skills, Video, graphics and sound"></a><a href="#p-lemo-opuscar" style="--h:61%;--c:var(--c3);--i:22" data-name="lemo-opuscar" aria-label="lemo-opuscar, Video, graphics and sound"></a><a href="#p-pixelfx" style="--h:65%;--c:var(--c3);--i:23" data-name="pixelfx" aria-label="pixelfx, Video, graphics and sound"></a><a href="#p-video-shotcraft" style="--h:68%;--c:var(--c3);--i:24" data-name="video-shotcraft" aria-label="video-shotcraft, Video, graphics and sound"></a><a href="#p-brag" style="--h:72%;--c:var(--c3);--i:25" data-name="brag" aria-label="brag, Video, graphics and sound"></a><a href="#p-anidoodle" style="--h:76%;--c:var(--c3);--i:26" data-name="anidoodle" aria-label="anidoodle, Video, graphics and sound"></a><a href="#p-earshot" style="--h:79%;--c:var(--c3);--i:27" data-name="earshot" aria-label="earshot, Video, graphics and sound"></a><a href="#p-moneyprinterturbo" style="--h:83%;--c:var(--c3);--i:28" data-name="moneyprinterturbo" aria-label="moneyprinterturbo, Video, graphics and sound"></a><a href="#p-youtube-agent-skill" style="--h:87%;--c:var(--c3);--i:29" data-name="youtube-agent-skill" aria-label="youtube-agent-skill, Video, graphics and sound"></a><a href="#p-blender-skills" style="--h:91%;--c:var(--c3);--i:30" data-name="blender-skills" aria-label="blender-skills, Video, graphics and sound"></a><a href="#p-ppt-master" style="--h:96%;--c:var(--c4);--i:31" data-name="ppt-master" aria-label="ppt-master, Documents and browser"></a><a href="#p-browser-use" style="--h:100%;--c:var(--c4);--i:32" data-name="browser-use" aria-label="browser-use, Documents and browser"></a></div>
+<div class="read"><ul class="legend"><li style="--c:var(--c0)"><a href="#code">Code</a></li><li style="--c:var(--c1)"><a href="#research-and-data">Research and data</a></li><li style="--c:var(--c2)"><a href="#design">Design</a></li><li style="--c:var(--c3)"><a href="#video-graphics-and-sound">Video, graphics and sound</a></li><li style="--c:var(--c4)"><a href="#documents-and-browser">Documents and browser</a></li></ul><p><span id="readout">33 entries</span> &middot; one bar each</p></div>
+</div>
+</div>
+<div class="ticker" aria-hidden="true"><div class="track"><span>ponytail</span><span>superpowers</span><span>mattpocock-skills</span><span>andrej-karpathy-skills</span><span>agent-skills</span><span>ecc</span><span>security-audit-skill</span><span>caveman</span><span>graphify</span><span>vercel</span><span>apify</span><span>exa</span><span>frontend-design</span><span>design</span><span>hallmark</span><span>impeccable</span><span>unslop</span><span>taste-skill</span><span>ui-ux-pro-max</span><span>astryx</span><span>21st</span><span>animation-skills</span><span>lemo-opuscar</span><span>pixelfx</span><span>video-shotcraft</span><span>brag</span><span>anidoodle</span><span>earshot</span><span>moneyprinterturbo</span><span>youtube-agent-skill</span><span>blender-skills</span><span>ppt-master</span><span>browser-use</span><span>ponytail</span><span>superpowers</span><span>mattpocock-skills</span><span>andrej-karpathy-skills</span><span>agent-skills</span><span>ecc</span><span>security-audit-skill</span><span>caveman</span><span>graphify</span><span>vercel</span><span>apify</span><span>exa</span><span>frontend-design</span><span>design</span><span>hallmark</span><span>impeccable</span><span>unslop</span><span>taste-skill</span><span>ui-ux-pro-max</span><span>astryx</span><span>21st</span><span>animation-skills</span><span>lemo-opuscar</span><span>pixelfx</span><span>video-shotcraft</span><span>brag</span><span>anidoodle</span><span>earshot</span><span>moneyprinterturbo</span><span>youtube-agent-skill</span><span>blender-skills</span><span>ppt-master</span><span>browser-use</span></div></div>
+
+<section class="wrap" aria-label="About">
+<p class="statement">The instructions, plugins and skills I use with Claude. Includes plugins from Claude Code and from my claude.ai account. Entries without a link have no source link here.</p>
+<div class="stats">
+<div><b>33</b><span>plugins and skills</span></div>
+<div><b>16</b><span>marketplaces to add</span></div>
+<div><b>17</b><span>plugin install commands</span></div>
+</div>
+</section>
+
+<section class="wrap" id="which">
+<div class="head"><h2>Which one to use</h2></div>
+<ul class="rows">
+<li class="rv"><a href="#p-andrej-karpathy-skills"><span class="need">Small and simple projects</span><strong>andrej-karpathy-skills</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
+<li class="rv"><a href="#p-superpowers"><span class="need">You want the agent to control everything</span><strong>superpowers</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
+<li class="rv"><a href="#p-mattpocock-skills"><span class="need">You want to control everything yourself</span><strong>mattpocock-skills</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
+<li class="rv"><a href="#p-ecc"><span class="need">For everything</span><strong>ecc</strong><span class="go" aria-hidden="true">&rarr;</span></a></li>
+</ul>
+</section>
+
+<section class="wrap" id="plugins">
+<div class="head"><div><h2>Plugins and skills</h2><p>Includes plugins from Claude Code and from my claude.ai account. Entries without a link have no source link here.</p></div></div>
+<div class="group" id="code" style="--c:var(--c0)"><div class="ghead"><h3><i aria-hidden="true"></i>Code</h3><span>10</span></div><ul class="cards">
+<li class="card rv" id="p-ponytail"><div class="top"><h4><a href="https://github.com/DietrichGebert/ponytail">ponytail</a></h4><a class="go" href="https://github.com/DietrichGebert/ponytail" aria-label="ponytail source">&nearr;</a></div><p>Makes the agent write the smallest solution that works. <br>Prefers the standard library over new dependencies. <br>Can review a diff or a whole repo for bloat. <br>Good against over-engineering.</p></li>
+<li class="card rv" id="p-superpowers"><div class="top"><h4><a href="https://github.com/obra/superpowers">superpowers</a></h4><a class="go" href="https://github.com/obra/superpowers" aria-label="superpowers source">&nearr;</a></div><p>A full working method for the agent. <br>Brainstorms and writes a plan before coding. <br>Uses test-driven development and careful debugging. <br>Can hand tasks to subagents and review them.</p></li>
+<li class="card rv" id="p-mattpocock-skills"><div class="top"><h4><a href="https://github.com/mattpocock/skills">mattpocock-skills</a></h4><a class="go" href="https://github.com/mattpocock/skills" aria-label="mattpocock-skills source">&nearr;</a></div><p>Engineering skills you call when you want them. <br>Questions your idea until the spec is clear. <br>Covers TDD, code review and domain modelling. <br>You stay in charge of each step.</p></li>
+<li class="card rv" id="p-andrej-karpathy-skills"><div class="top"><h4><a href="https://github.com/forrestchang/andrej-karpathy-skills">andrej-karpathy-skills</a></h4><a class="go" href="https://github.com/forrestchang/andrej-karpathy-skills" aria-label="andrej-karpathy-skills source">&nearr;</a></div><p>One short set of coding rules. <br>Keeps changes small and focused. <br>Makes the agent state its assumptions. <br>Asks for a clear check that the work is done.</p></li>
+<li class="card rv" id="p-agent-skills"><div class="top"><h4><a href="https://github.com/addyosmani/agent-skills">agent-skills</a></h4><a class="go" href="https://github.com/addyosmani/agent-skills" aria-label="agent-skills source">&nearr;</a></div><p>Production engineering skills from spec to ship. <br>Covers testing, security, performance and CI. <br>Includes reviewer and auditor agents. <br>Useful when code must hold up in real use.</p></li>
+<li class="card rv" id="p-ecc"><div class="top"><h4><a href="https://github.com/affaan-m/ECC">ecc</a></h4><a class="go" href="https://github.com/affaan-m/ECC" aria-label="ecc source">&nearr;</a></div><p>A very large kit of agents, commands and skills. <br>Has reviewers and build fixers for many languages. <br>Adds hooks, rules and planning workflows. <br>Covers almost any kind of task.</p></li>
+<li class="card rv" id="p-security-audit-skill"><div class="top"><h4>security-audit-skill</h4></div><p>Security review of code, APIs and services. <br>Can check one change or a whole codebase. <br>Looks for vulnerabilities and explains them. <br>Full audits run only when asked.</p></li>
+<li class="card rv" id="p-caveman"><div class="top"><h4><a href="https://github.com/JuliusBrussee/caveman">caveman</a></h4><a class="go" href="https://github.com/JuliusBrussee/caveman" aria-label="caveman source">&nearr;</a></div><p>Short replies with no filler. <br>Uses fewer tokens per answer. <br>Code, commands and errors stay exact. <br>Also has small coding workflow skills.</p></li>
+<li class="card rv" id="p-graphify"><div class="top"><h4><a href="https://github.com/Graphify-Labs/graphify">graphify</a></h4><a class="go" href="https://github.com/Graphify-Labs/graphify" aria-label="graphify source">&nearr;</a></div><p>Turns a folder into a knowledge graph. <br>Reads code, docs, papers, images and videos. <br>Shows how files and ideas connect. <br>Saves searching through files again.</p></li>
+<li class="card rv" id="p-vercel"><div class="top"><h4><a href="https://github.com/vercel/vercel-plugin">vercel</a></h4><a class="go" href="https://github.com/vercel/vercel-plugin" aria-label="vercel source">&nearr;</a></div><p>Guides for building and deploying on Vercel. <br>Covers Next.js, AI SDK and functions. <br>Helps with env variables and domains. <br>Also covers building agents.</p></li>
+</ul></div>
+<div class="group" id="research-and-data" style="--c:var(--c1)"><div class="ghead"><h3><i aria-hidden="true"></i>Research and data</h3><span>2</span></div><ul class="cards">
+<li class="card rv" id="p-apify"><div class="top"><h4><a href="https://github.com/apify/apify-claude-code-plugin">apify</a></h4><a class="go" href="https://github.com/apify/apify-claude-code-plugin" aria-label="apify source">&nearr;</a></div><p>Web scraping with ready-made Apify Actors. <br>Gets data from websites and social media. <br>Helps build your own Actors. <br>Needs an Apify account.</p></li>
+<li class="card rv" id="p-exa"><div class="top"><h4><a href="https://github.com/exa-labs/exa-mcp-server">exa</a></h4><a class="go" href="https://github.com/exa-labs/exa-mcp-server" aria-label="exa source">&nearr;</a></div><p>Web search made for AI agents. <br>Fetches full page content. <br>Runs research with several steps. <br>Good for finding current information.</p></li>
+</ul></div>
+<div class="group" id="design" style="--c:var(--c2)"><div class="ghead"><h3><i aria-hidden="true"></i>Design</h3><span>9</span></div><ul class="cards">
+<li class="card rv" id="p-frontend-design"><div class="top"><h4><a href="https://github.com/anthropics/claude-plugins-official">frontend-design</a></h4><a class="go" href="https://github.com/anthropics/claude-plugins-official" aria-label="frontend-design source">&nearr;</a></div><p>Anthropic&#x27;s frontend design skill. <br>Picks a clear visual direction. <br>Writes working UI code. <br>Avoids the usual generic AI look.</p></li>
+<li class="card rv" id="p-design"><div class="top"><h4><a href="https://github.com/anthropics/knowledge-work-plugins">design</a></h4><a class="go" href="https://github.com/anthropics/knowledge-work-plugins" aria-label="design source">&nearr;</a></div><p>Helpers for designers. <br>Design critique and accessibility review. <br>UX writing and research summaries. <br>Handoff notes for developers.</p></li>
+<li class="card rv" id="p-hallmark"><div class="top"><h4><a href="https://github.com/Nutlope/hallmark">hallmark</a></h4><a class="go" href="https://github.com/Nutlope/hallmark" aria-label="hallmark source">&nearr;</a></div><p>Designs new websites and pages. <br>Blocks the usual AI design habits. <br>Gives each build its own direction. <br>Can also audit or redesign a page.</p></li>
+<li class="card rv" id="p-impeccable"><div class="top"><h4><a href="https://github.com/pbakaus/impeccable">impeccable</a></h4><a class="go" href="https://github.com/pbakaus/impeccable" aria-label="impeccable source">&nearr;</a></div><p>Improves the quality of frontends. <br>Commands for critique, audit and polish. <br>Detects common design mistakes. <br>Works on websites and apps.</p></li>
+<li class="card rv" id="p-unslop"><div class="top"><h4><a href="https://github.com/heydamir/unslop">unslop</a></h4><a class="go" href="https://github.com/heydamir/unslop" aria-label="unslop source">&nearr;</a></div><p>Fixes UI that looks AI-made. <br>Corrects spacing, color, icons and type. <br>Finds a direction from the product itself. <br>Works on React, Tailwind, HTML and CSS.</p></li>
+<li class="card rv" id="p-taste-skill"><div class="top"><h4><a href="https://github.com/Leonxlnx/taste-skill">taste-skill</a></h4><a class="go" href="https://github.com/Leonxlnx/taste-skill" aria-label="taste-skill source">&nearr;</a></div><p>Builds and reviews distinctive websites. <br>Gives each brief its own art direction. <br>Writes plain interface copy. <br>Checks the result in a browser.</p></li>
+<li class="card rv" id="p-ui-ux-pro-max"><div class="top"><h4><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a></h4><a class="go" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" aria-label="ui-ux-pro-max source">&nearr;</a></div><p>A searchable UI and UX library. <br>Styles, color palettes and font pairs. <br>Supports React, Vue, Flutter and more. <br>Also does banners, brands and slides.</p></li>
+<li class="card rv" id="p-astryx"><div class="top"><h4><a href="https://github.com/meta/astryx">astryx</a></h4><a class="go" href="https://github.com/meta/astryx" aria-label="astryx source">&nearr;</a></div><p>Connects the agent to the Astryx design system. <br>Used when building or changing UI. <br>Helps choose components and themes. <br>Works through the astryx command.</p></li>
+<li class="card rv" id="p-21st"><div class="top"><h4><a href="https://github.com/21st-dev/magic-mcp">21st</a></h4><a class="go" href="https://github.com/21st-dev/magic-mcp" aria-label="21st source">&nearr;</a></div><p>Finds UI components on 21st.dev. <br>Gets their code into your project. <br>Helps explore and review UI. <br>Includes the 21st MCP server.</p></li>
+</ul></div>
+<div class="group" id="video-graphics-and-sound" style="--c:var(--c3)"><div class="ghead"><h3><i aria-hidden="true"></i>Video, graphics and sound</h3><span>10</span></div><ul class="cards">
+<li class="card rv" id="p-animation-skills"><div class="top"><h4><a href="https://github.com/artemnovitckii/claude-animation-skills">animation-skills</a></h4><a class="go" href="https://github.com/artemnovitckii/claude-animation-skills" aria-label="animation-skills source">&nearr;</a></div><p>Sixteen animation styles for reels. <br>Includes PS2, Minecraft, Vox and more. <br>No video footage needed. <br>Animations are made with code.</p></li>
+<li class="card rv" id="p-lemo-opuscar"><div class="top"><h4><a href="https://github.com/lemomo-ai/lemo-opuscar">lemo-opuscar</a></h4><a class="go" href="https://github.com/lemomo-ai/lemo-opuscar" aria-label="lemo-opuscar source">&nearr;</a></div><p>Makes short films entirely in code. <br>Many art styles, such as watercolor. <br>The agent directs, draws and scores. <br>Good for explainers and promos.</p></li>
+<li class="card rv" id="p-pixelfx"><div class="top"><h4><a href="https://github.com/patch-gg/pixelfx">pixelfx</a></h4><a class="go" href="https://github.com/patch-gg/pixelfx" aria-label="pixelfx source">&nearr;</a></div><p>Pixel art effects written as code. <br>Hundreds of ready-made effects. <br>Exports sprite sheets for games. <br>Can also create new effects.</p></li>
+<li class="card rv" id="p-video-shotcraft"><div class="top"><h4>video-shotcraft</h4></div><p>Cinematic product videos with Remotion. <br>Captures real pages from your app. <br>Uses shot cards and a promo template. <br>Syncs cuts to music and sound.</p></li>
+<li class="card rv" id="p-brag"><div class="top"><h4><a href="https://github.com/latent-spaces/brag">brag</a></h4><a class="go" href="https://github.com/latent-spaces/brag" aria-label="brag source">&nearr;</a></div><p>Turns your project into a launch video. <br>Reads the project code directly. <br>Adds music and motion. <br>Also writes text to share with it.</p></li>
+<li class="card rv" id="p-anidoodle"><div class="top"><h4>anidoodle</h4></div><p>Drawings and animations made with code. <br>Offers 32 visual styles. <br>Adds scores, narration and subtitles. <br>Also gives drawing lessons.</p></li>
+<li class="card rv" id="p-earshot"><div class="top"><h4>earshot</h4></div><p>Creates sound for apps, games and videos. <br>Clicks, footsteps, rain and many more. <br>Can build a soundtrack from licensed recordings. <br>Useful when no audio file is at hand.</p></li>
+<li class="card rv" id="p-moneyprinterturbo"><div class="top"><h4>moneyprinterturbo</h4></div><p>Makes a finished video from a topic. <br>Also works from your own script. <br>Adds voice-over and stock footage. <br>Uses the MoneyPrinterTurbo tool.</p></li>
+<li class="card rv" id="p-youtube-agent-skill"><div class="top"><h4><a href="https://github.com/Jakeschincariol/youtube-agent-skill">youtube-agent-skill</a></h4><a class="go" href="https://github.com/Jakeschincariol/youtube-agent-skill" aria-label="youtube-agent-skill source">&nearr;</a></div><p>Eleven skills for running a YouTube channel. <br>Scripts, titles and thumbnails. <br>Finds where viewers stop watching. <br>Cuts Shorts and plans the week.</p></li>
+<li class="card rv" id="p-blender-skills"><div class="top"><h4>blender-skills</h4></div><p>95 Blender guides in one skill. <br>Modelling, materials and lighting. <br>Rigging and animation. <br>Also covers game assets.</p></li>
+</ul></div>
+<div class="group" id="documents-and-browser" style="--c:var(--c4)"><div class="ghead"><h3><i aria-hidden="true"></i>Documents and browser</h3><span>2</span></div><ul class="cards">
+<li class="card rv" id="p-ppt-master"><div class="top"><h4><a href="https://github.com/hugohe3/ppt-master">ppt-master</a></h4><a class="go" href="https://github.com/hugohe3/ppt-master" aria-label="ppt-master source">&nearr;</a></div><p>Makes editable PowerPoint decks. <br>Starts from PDF, DOCX, URL or Markdown. <br>Uses real shapes and charts. <br>Can fill your own template.</p></li>
+<li class="card rv" id="p-browser-use"><div class="top"><h4><a href="https://github.com/browser-use/browser-harness">browser-use</a></h4><a class="go" href="https://github.com/browser-use/browser-harness" aria-label="browser-use source">&nearr;</a></div><p>Controls a real browser. <br>Clicks, types and takes screenshots. <br>Useful for testing and site tasks. <br>A local skill, not a plugin.</p></li>
+</ul></div>
+</section>
+
+<section class="wrap" id="claude-md">
+<div class="head"><div><h2>CLAUDE.md</h2><p>My global instructions.</p></div></div>
+<div class="panel"><div class="phead"><span>CLAUDE.md</span><button class="btn copy" type="button" data-copy="md">Copy</button></div>
+<pre class="wrapped" id="md"># Always
 - Use the caveman skill for every reply.
 - Use the graphify skill for codebase work. If graphify-out/ exists, check the graph before searching files.
 
@@ -66,10 +281,19 @@ Never use these on your own. Use one only when I say its name. If it is not inst
 - No explanations, code dumps or file lists between steps.
 - Show warnings and questions in full sentences.
 - At the end: what was done, what was not tested, what I must do. 8 lines at most.
-- Use the caveman skill for all of it.</pre>
-<h2>Install the Claude Code plugins</h2>
-<p>Run inside Claude Code, one line at a time.</p>
-<pre>/plugin marketplace add DietrichGebert/ponytail
+- Use the caveman skill for all of it.</pre></div>
+</section>
+
+<section class="wrap" id="reviews">
+<h2>My review of the browser tools</h2>
+<p>For rebuilding a basic site, I find Firecrawl the best choice. For complex sites, browser harness and Claude in Chrome both do better, but browser harness usually takes more time and tokens than Claude in Chrome.</p>
+<p>Browser harness is also useful for searching and for doing tasks in the browser. For a repetitive task, such as following 50 people on Instagram, I find it much faster than the Claude in Chrome extension, which often stops to take screenshots.</p>
+<p><a href="https://github.com/Darain-Brit-A/my-claude-setup/tree/main/tests">Read the test reports</a></p>
+</section>
+<section class="wrap" id="install">
+<div class="head"><div><h2>Install the Claude Code plugins</h2><p>Run inside Claude Code, one line at a time.</p></div></div>
+<div class="panel"><div class="phead"><span>Claude Code</span><button class="btn copy" type="button" data-copy="cmds">Copy</button></div>
+<pre id="cmds" tabindex="0" aria-label="Install commands">/plugin marketplace add DietrichGebert/ponytail
 /plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add forrestchang/andrej-karpathy-skills
 /plugin marketplace add addyosmani/agent-skills
@@ -101,8 +325,49 @@ Never use these on your own. Use one only when I say its name. If it is not inst
 /plugin install animation-skills@claude-animation-skills
 /plugin install lemo-opuscar@lemolab
 /plugin install pixelfx@pixelfx
-/plugin install brag@brag</pre>
-<p>Skills and plugins belong to their authors. This page only links to them.</p>
+/plugin install brag@brag</pre></div>
+</section>
+
+<div class="wrap"><div class="end">
+<h2>Take what is useful</h2>
+<p>The setup is on GitHub.</p>
+<a class="btn" href="https://github.com/Darain-Brit-A/my-claude-setup">View on GitHub <span aria-hidden="true">&rarr;</span></a>
+</div></div>
 </main>
+<footer class="wrap">
+<p>Skills and plugins belong to their authors. This page only links to them.</p>
+<a href="#main">Back to top</a>
+</footer>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+$('#theme').onclick=function(){var d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+var menu=$('#menu'),nav=$('#nav');
+function setMenu(o){nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'}
+menu.onclick=function(){setMenu(!nav.classList.contains('open'))};
+nav.onclick=function(e){if(e.target.tagName==='A')setMenu(false)};
+addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+var out=$('#readout'),base=out.textContent;
+$$('.plot a').forEach(function(a){
+ a.onmouseenter=a.onfocus=function(){out.textContent=a.dataset.name};
+ a.onmouseleave=a.onblur=function(){out.textContent=base};
+});
+var st=$('.statement');
+st.innerHTML=st.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
+var words=$$('.statement span');
+function paint(){var r=st.getBoundingClientRect(),p=(innerHeight*.9-r.top)/(r.height+innerHeight*.25),n=Math.round(Math.max(0,Math.min(1,p))*words.length);words.forEach(function(w,i){w.classList.toggle('on',i<n)})}
+addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -5% 0px'});
+ $$('.rv').forEach(function(el){io.observe(el)});
+}else $$('.rv').forEach(function(el){el.classList.add('in')});
+$$('.copy').forEach(function(b){b.onclick=function(){
+ var el=document.getElementById(b.dataset.copy);
+ function done(t){b.textContent=t;setTimeout(function(){b.textContent='Copy'},1600)}
+ function fail(){var r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);done('Selected')}
+ if(navigator.clipboard)navigator.clipboard.writeText(el.textContent).then(function(){done('Copied')},fail);else fail();
+}});
+})();
+</script>
 </body>
 </html>
