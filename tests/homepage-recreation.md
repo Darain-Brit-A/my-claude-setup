@@ -44,7 +44,7 @@
 | Coordinating chat, up to the first report | $0.94 |
 | **Total** | **about $3.72** |
 
-Prices per million tokens: input $2, output $10, cache write $2.50, cache read $0.10. This is the API list price. A Pro plan bills no per-token charge; the account's 5-hour limit went from 25% to 35% during the run.
+Prices per million tokens: input $2, output $10, cache write $2.50, cache read $0.10. This is the API list price.
 
 Cache reads are about 92% of each builder's tokens. They are the conversation being reread on every request.
 
